@@ -4,6 +4,7 @@ use App\Console\Commands\SampleCommand;
 
 return [
     'sample:command' => SampleCommand::class,
-    // Add more commands here
+
+    // Register additional commands here:
     // 'command:name' => CommandClass::class,
-]; 
+];

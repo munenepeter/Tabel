@@ -9,19 +9,21 @@ class SampleCommand extends Command {
     /**
      * Execute the console command.
      *
-     * @return int
+     * Run via:  php tabel sample:command
+     *
+     * @return int  0 = success, 1 = failure
      */
     public function handle(): int {
         try {
+            $this->info('Starting sample command...');
 
-            $this->info('Staring my Sample..');
-            //call sampling ;
-            $this->info('sampling completed successfully!');
+            // TODO: add your command logic here
 
-            return 0; // Success
+            $this->info('Sample command completed successfully.');
+            return 0;
         } catch (\Exception $e) {
             $this->error($e->getMessage());
-            return 1; // Failure
+            return 1;
         }
     }
 }

@@ -2,11 +2,28 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model as Eloquent;
+use Tabel\Database\Model;
 
+class User extends Model {
 
-class User extends Eloquent {
-    protected $fillable = [
-        'name', 'email', 'password'
+    protected static string $table = 'users';
+
+    protected static bool $timestamps = true;
+
+    /**
+     * Cols that may be mass-assigned via create() / fill().
+     */
+    protected static array $fillable = [
+        'username',
+        'email',
+        'password',
+        'role',
+    ];
+
+    /**
+     * Cols stripped from toArray() / toJson().
+     */
+    protected static array $hidden = [
+        'password',
     ];
 }

@@ -2,12 +2,14 @@
 
 use Tabel\Core\App;
 
+if (!defined('APP_ROOT')) {
+    define('APP_ROOT', dirname(__DIR__));
+}
 
-
-// Bootstrap the application
-$app = App::getInstance(APP_ROOT)->configure()
+$app = App::getInstance(APP_ROOT)
+    ->configure()
     ->withRouting([
-        'console' => __DIR__ . '/../routes/console.php',
+        'console' => APP_ROOT . '/routes/console.php',
     ]);
 
 if (php_sapi_name() === 'cli') {
