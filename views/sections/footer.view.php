@@ -4,8 +4,7 @@
             <div class="flex flex-col items-center justify-center space-y-4">
                 <div class="flex space-x-6 text-sm">
                     <a href="/docs" class="transition text-primary hover:text-primary-medium">Documentation</a>
-                    <a href="/community" class="transition text-primary hover:text-primary-medium">Community</a>
-                    <a href="https://github.com/your-framework" class="transition text-primary hover:text-primary-medium">GitHub</a>
+                    <a target="_blank" href="https://github.com/munenepeter/Tabel" class="transition text-primary hover:text-primary-medium">GitHub</a>
                 </div>
                 <div class="text-sm text-gray-500">
                     &copy; <?= date("Y") ?> Tabel. Open source software.

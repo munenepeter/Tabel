@@ -4,15 +4,16 @@
 **Tabel** is a foundational template designed to help developers quickly build simple PHP applications using the Tabel framework. This skeleton provides a minimal setup that streamlines the development process, allowing you to focus on your application's functionality without the overhead of a full-fledged framework.
 
 ## Features
+
 - **Basic Directory Structure**: Organized layout for easy navigation and management of your application.
-- **Lightweight Design**: Minimal dependencies for faster performance.
+- **Lightweight Design**: No dependencies for faster performance and faster learning curve (especially for me).
 
 ## Getting Started
 
 ### Prerequisites
 Before you begin, ensure you have the following installed:
-- PHP (version 8.1 or higher)
-- Composer (for dependency management)
+- PHP (version 8.2 or higher)
+- Composer (for autoloading)
 
 ### Installation
 1. **Clone the Repository**:
@@ -29,7 +30,7 @@ Before you begin, ensure you have the following installed:
 
    git init
    ```
-3. **Install Dependencies**:
+3. **Install Dependencies** (just one, the framework is dependency free, but you can add your own dependencies):
    ```bash
    composer install
    ```
@@ -55,12 +56,15 @@ You can then access your application at `http://localhost:8000`.
 ## Development Guidelines
 
 ### Adding Routes
+
 Define your application routes in a dedicated routes file (e.g., `routes/web.php`). 
 
 And for cli commands, instead of the famous `artisan` you can use `tabel` or rename the file to whatever you would like
-and the framework will not be supporting extensive cli commands, just those one can use for CRON jobs. Remember i made this for my usecase and more often than not i create my files manually.
+and the framework will not be supporting extensive cli commands out of the box, just those one can use for CRON jobs. 
 
-Also it closely resembes laravel, so you should feel at home if you are familiar with the framework
+> Remember i made this for my usecase and more often than not i create my files manually and run expensive commands with other tools.
+
+Also it closely resembes laravel, so you should feel at home if you are familiar with the framework, but don't expect all the magic to be there, for more please go through the [documentation](./docs) and the [source code](https://github.com/munenepeter/framework).
 
 ## License
-This skeleton is open-source and free to use. Feel free to modify it according to your project needs. Please ensure compliance with any licenses of third-party libraries included within.
+This skeleton is open-source and free to use. Feel free to modify it according to your project needs.

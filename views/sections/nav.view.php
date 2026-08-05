@@ -6,7 +6,7 @@
                 </div>
                 <div class="flex items-center space-x-6">
                     <a href="/docs" class="transition text-primary hover:text-primary-medium">Documentation</a>
-                    <a href="https://github.com/munenepeter/Tabel" class="transition text-primary hover:text-primary-medium">GitHub</a>
+                    <a target="_blank" href="https://github.com/munenepeter/Tabel" class="transition text-primary hover:text-primary-medium">GitHub</a>
                 </div>
             </div>
         </div>
