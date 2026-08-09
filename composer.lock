@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "007943c835b232a0df23b30ed1827de8",
+    "content-hash": "a6d500a28fc22d9c4772d7d3a39265e6",
     "packages": [
         {
             "name": "tabel/framework",
@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/munenepeter/framework.git",
-                "reference": "f96aeef0f690f8c27d5e4e447339f0eb2d5c6707"
+                "reference": "d392b0b0abf1d65c3d3087468dbf0753e58ff1b8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/munenepeter/framework/zipball/f96aeef0f690f8c27d5e4e447339f0eb2d5c6707",
-                "reference": "f96aeef0f690f8c27d5e4e447339f0eb2d5c6707",
+                "url": "https://api.github.com/repos/munenepeter/framework/zipball/d392b0b0abf1d65c3d3087468dbf0753e58ff1b8",
+                "reference": "d392b0b0abf1d65c3d3087468dbf0753e58ff1b8",
                 "shasum": ""
             },
             "require": {
@@ -56,7 +56,7 @@
                 "issues": "https://github.com/munenepeter/framework/issues",
                 "source": "https://github.com/munenepeter/framework"
             },
-            "time": "2026-08-04T12:52:54+00:00"
+            "time": "2026-08-09T13:39:10+00:00"
         }
     ],
     "packages-dev": [],

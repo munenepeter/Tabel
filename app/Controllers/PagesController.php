@@ -2,9 +2,7 @@
 
 namespace App\Controllers;
 
-use Tabel\Controllers\MainController;
-
-class PagesController extends MainController {
+class PagesController extends Controller {
 
     public function index() {
         return view('index');

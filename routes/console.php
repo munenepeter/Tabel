@@ -1,10 +1,14 @@
 <?php
 
 use App\Console\Commands\SampleCommand;
+use App\Console\Commands\RouteCacheCommand;
+use App\Console\Commands\RouteClearCommand;
 
 return [
-    'sample:command' => SampleCommand::class,
+    //route commands, clear and cache
+    'route:cache' => RouteCacheCommand::class,
+    'route:clear' => RouteClearCommand::class,
 
-    // Register additional commands here:
-    // 'command:name' => CommandClass::class,
+    // Sample command for demonstration
+    'sample:command' => SampleCommand::class,
 ];
