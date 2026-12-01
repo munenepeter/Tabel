@@ -1,9 +1,11 @@
 {
   "scripts": {
-    "watch": "npx tailwindcss -i ./public/css/tailwind.css -o ./public/css/main.css --watch"
+    "build": "tailwindcss -i ./public/css/tailwind.css -o ./public/css/main.css --minify",
+    "watch": "tailwindcss -i ./public/css/tailwind.css -o ./public/css/main.css --watch"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.0.0",
     "tailwindcss": "^4.0.0"
-  }
+  },
+  "private": true
 }

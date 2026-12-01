@@ -9,6 +9,7 @@ if (!defined('APP_ROOT')) {
 $app = App::getInstance(APP_ROOT)
     ->configure()
     ->withRouting([
+        'web'     => APP_ROOT . '/routes/web.php',
         'console' => APP_ROOT . '/routes/console.php',
     ]);
 

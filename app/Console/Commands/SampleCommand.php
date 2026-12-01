@@ -3,7 +3,6 @@
 namespace App\Console\Commands;
 
 use Tabel\Core\Command;
-
 class SampleCommand extends Command {
 
     /**

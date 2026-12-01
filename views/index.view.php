@@ -1,4 +1,4 @@
-<?php include_once 'base.view.php'; ?>
+<?php partial('base'); ?>
 
 <div class="flex items-center justify-center flex-grow py-24">
     <div class="px-4 text-center">
@@ -15,4 +15,4 @@
     </div>
 </div>
 
-<?php include_once 'sections/footer.view.php' ?>
+<?php partial('sections/footer') ?>

@@ -2,67 +2,29 @@
 
 namespace App\Controllers;
 
+use Tabel\Core\Auth;
+
 /**
- * Base controller for application controllers.
+ * Base class for the application's controllers.
  *
- * Extends the framework's main controller and provides the common
- * controller methods used throughout the application.
- * 
- * @var array validationErrors - Holds validation errors after input validation.
+ * Extends the framework's MainController, which provides (see its docblocks):
  *
- * @method mixed validate(array $rules)
- *     Validate request input against the given rules.
+ *   request(), input(), raw(), all(), validate(), validateOrFail(), check(),
+ *   json(), success(), error(), handleUpload(), paginate(), middleware(),
+ *   fail(), failErrors(), ok(), attempt(), csv()
  *
- * @method \Tabel\Core\Request request()
- *     Get the current request instance.
+ * Put behaviour shared by every controller here.
  *
- * @method static middleware(mixed $middleware)
- *     Apply middleware to the controller.
- *
- * @method string|bool upload(
- *     array $file,
- *     string $location,
- *     int $max_size,
- *     array $mime_types
- * )
- *     Upload a file to the given location.
- *
- * @method array paginate(array $data, int $per_page)
- *     Paginate the given data.
- *
- * @method mixed json(mixed $values, int $code = 200, array $headers = [])
- *     Return a JSON response.
- *
- * @method mixed success(mixed $values, int $code = 200, array $headers = [])
- *     Return a successful JSON response.
- *
- * @method mixed error(mixed $values, int $code = 400, array $headers = [])
- *     Return an error JSON response.
- *
- * @method bool validateOrFail(
- *     array $rules,
- *     string $errorMessage = 'Validation failed'
- * )
- *     Validate request input and fail if validation fails.
- *
- * @method mixed input(string $key, mixed $default = null)
- *     Get a value from the request input.
- *
- * @method array all()
- *     Get all request input.
- *
- * @method string|bool handleUpload(
- *     string $field,
- *     string $location,
- *     array $options = []
- * )
- *     Upload a request file using the given options.
+ * @property \App\Models\User|null $user the signed-in user, null for guests
  */
 abstract class Controller extends \Tabel\Controllers\MainController {
-   
+
     public function __construct() {
         parent::__construct();
+
+        // Auth::user() is null for guests and is loaded once per request.
+        $this->user = Auth::user();
+
+        // your logic here, e.g. $this->middleware('auth') for controllers that need a login
     }
-    
-    //add your own methods here ... for your project
 }

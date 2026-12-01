@@ -1,5 +1,13 @@
+# secrets: never commit these
 .env
--1
-composer.phar
+.env.*
+!.env.example
+
 /vendor/
-/node-modules/
+/node_modules/
+composer.phar
+.phpunit.result.cache
+
+# uploads written by the app (keep the folder, not the files)
+/public/uploads/*
+!/public/uploads/.gitignore

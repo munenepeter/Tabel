@@ -2,10 +2,10 @@
 <?php
 
 if (!defined('APP_ROOT')) {
-    define('APP_ROOT', __DIR__ . '/');
+    define('APP_ROOT', __DIR__);
 }
 
-require __DIR__ . '/vendor/autoload.php';
+require APP_ROOT . '/vendor/autoload.php';
 
 // Bootstrap the CLI application
-(require_once __DIR__ . '/bootstrap/cli.php'); 
+(require_once APP_ROOT . '/bootstrap/cli.php');

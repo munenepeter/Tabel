@@ -1,14 +1,68 @@
-RewriteEngine On
+# Tabel front controller + hardening. Point your web server's document root at THIS folder (public/).
 
-# Allow access to static assets
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^css/(.*)$ /css/$1 [L]
-RewriteRule ^imgs/(.*)$ /imgs/$1 [L]
-RewriteRule ^js/(.*)$ /js/$1 [L]
+# Never list directories, never guess file names
+Options -Indexes
+<IfModule mod_negotiation.c>
+    Options -MultiViews
+</IfModule>
 
+# Dotfiles (.env, .git, .htpasswd ...) and backup / source leftovers must never be served
+<FilesMatch "^\.|\.(env|bak|old|orig|swp|sql|log|ini|lock|md|yml|yaml|dist|sh|inc)$|~$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
 
-# Redirect all requests to your index.php file
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ /index.php?/$1 [L]
+# No script execution inside the upload folder, whatever got in there
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^uploads/.*\.(php[0-9]?|phtml|phar|pl|py|cgi|asp|aspx|jsp|sh)$ - [F,L,NC]
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "^uploads/">
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    # Compression for text assets (WOFF2 is already compressed)
+    <IfModule mod_deflate.c>
+        AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+    </IfModule>
+
+    # Static assets are fingerprinted with ?v=<mtime> by asset_url(), so they can be cached for a year.
+    <IfModule mod_expires.c>
+        ExpiresActive On
+        ExpiresByType text/css                 "access plus 1 year"
+        ExpiresByType application/javascript   "access plus 1 year"
+        ExpiresByType font/woff2               "access plus 1 year"
+        ExpiresByType image/svg+xml            "access plus 1 year"
+        ExpiresByType image/png                "access plus 1 month"
+    </IfModule>
+    <IfModule mod_headers.c>
+        <FilesMatch "\.(css|js|woff2|svg)$">
+            Header set Cache-Control "public, max-age=31536000, immutable"
+        </FilesMatch>
+    </IfModule>
+    AddType font/woff2 .woff2
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect trailing slashes (only to a path on this host, never to "//other-host")
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} ^/+([^/].*)/$
+    RewriteRule ^ /%1 [L,R=301]
+
+    # Send requests to the front controller...
+    RewriteCond %{SCRIPT_FILENAME} !-f
+    RewriteCond %{SCRIPT_FILENAME} !-d
+    RewriteCond %{SCRIPT_FILENAME} !-l
+    RewriteCond %{REQUEST_URI}  !(\.png|\.jpg|\.webp|\.gif|\.jpeg|\.zip|\.css|\.svg|\.js|\.pdf)$
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>

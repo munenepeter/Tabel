@@ -2,24 +2,14 @@
 
 /**
  *  project-specific helper functions below.
+ *  add your own helper functions here, or in separate files and include them here.
  */
-
-if (!function_exists('storage_path')) {
-    /**
-     * Resolve a path relative to the application storage directory.
-     */
-    function storage_path(string $path = ''): string {
-        $base = defined('APP_ROOT') ? APP_ROOT : dirname(__DIR__);
-        return rtrim($base, '/\\') . DIRECTORY_SEPARATOR . 'storage' . ($path !== '' ? DIRECTORY_SEPARATOR . ltrim($path, '/\\') : '');
-    }
-}
 
 if (!function_exists('now')) {
     function now(): DateTime {
         return new DateTime();
     }
 }
-
 
 /**
  * icon(): tiny inline-SVG icon library

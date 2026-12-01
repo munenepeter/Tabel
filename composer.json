@@ -10,8 +10,15 @@
         }
     ],
     "require": {
-        "php": "^8.1",
+        "php": "^8.2",
         "tabel/framework": "dev-main"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "suggest": {
+        "ext-redis": "Faster Redis for CACHE_DRIVER / SESSION_DRIVER=redis (a built-in client is used otherwise)",
+        "ext-gd": "Re-encodes uploaded images (UPLOAD_REENCODE) to strip metadata and hidden code"
     },
     "autoload": {
         "psr-4": {
@@ -21,8 +28,18 @@
             "app/helpers.php"
         ]
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
     "scripts": {
-        "test": "vendor/phpunit/phpunit/phpunit --colors=always"
+        "serve": "@php tabel serve",
+        "test": "phpunit --colors=always",
+        "post-create-project-cmd": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php tabel key:generate"
+        ]
     },
     "config": {
         "optimize-autoloader": true

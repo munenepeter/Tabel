@@ -1,4 +1,4 @@
-<?php include_once 'base.view.php'; ?>
+<?php partial('base'); ?>
 
 <div class="max-w-400 mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
@@ -165,7 +165,7 @@ App::getInstance(APP_ROOT)
                     <pre class="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm"><code>cp .env.example .env</code></pre>
                     <p class="text-gray-600 mt-3 mb-3">The format uses <code class="bg-gray-100 px-1 rounded">SECTION_KEY=value</code> pairs:</p>
                     <pre class="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm"><code><span class="text-yellow-400">APP_NAME</span>=MyApp
-<span class="text-yellow-400">APP_ENV</span>=development
+<span class="text-yellow-400">APP_ENV</span>=local
 
 <span class="text-yellow-400">DB_CONNECTION</span>=mysql
 <span class="text-yellow-400">DB_HOST</span>=127.0.0.1
@@ -447,7 +447,7 @@ Request::isCli();                  <span class="text-gray-400">// running in CLI
                         </table>
                     </div>
                     <div class="mt-3 p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-800">
-                        <strong>Note:</strong> An <code class="bg-yellow-100 px-1 rounded">is_unique</code> rule is planned but needs QueryBuilder access wired into the Validator first.
+                        <strong>Note:</strong> <code class="bg-yellow-100 px-1 rounded">unique:table,column[,ignoreId]</code>, <code class="bg-yellow-100 px-1 rounded">exists:table,column</code>, <code class="bg-yellow-100 px-1 rounded">numeric</code>, <code class="bg-yellow-100 px-1 rounded">integer</code>, <code class="bg-yellow-100 px-1 rounded">in:a,b</code>, <code class="bg-yellow-100 px-1 rounded">confirmed</code>, <code class="bg-yellow-100 px-1 rounded">url</code>, <code class="bg-yellow-100 px-1 rounded">date</code>, <code class="bg-yellow-100 px-1 rounded">regex</code> and more are available too. An unknown rule name throws, so typos cannot skip validation. See the framework guide for the full list.
                     </div>
 
                     <h3 id="file-upload" class="text-lg font-semibold text-primary-dark mt-6 mb-2 scroll-mt-24">File Upload</h3>
@@ -615,11 +615,7 @@ composer test</code></pre>
                     <h3 class="text-lg font-semibold text-primary-dark mt-4 mb-2">Planned features</h3>
                     <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-5">
                         <li>Default <code class="bg-gray-100 px-1 rounded">users</code> table migration + Auth UI flow</li>
-                        <li>Mailing module - <code class="bg-gray-100 px-1 rounded">Mail</code> class is stubbed, needs an SMTP/Mailgun adapter</li>
                         <li>Model relationships (<code class="bg-gray-100 px-1 rounded">hasMany</code>, <code class="bg-gray-100 px-1 rounded">belongsTo</code>) - use <code class="bg-gray-100 px-1 rounded">raw()</code> + JOINs for now</li>
-                        <li><code class="bg-gray-100 px-1 rounded">is_unique</code> validation rule (needs QueryBuilder access in Validator)</li>
-                        <li><code class="bg-gray-100 px-1 rounded">PATCH</code> / <code class="bg-gray-100 px-1 rounded">PUT</code> / <code class="bg-gray-100 px-1 rounded">DELETE</code> HTTP verb support in the Router</li>
-                        <li><code class="bg-gray-100 px-1 rounded">App::withMiddleware()</code> implementation (currently a stub)</li>
                         <li>Named routes and a <code class="bg-gray-100 px-1 rounded">route()</code> helper</li>
                         <li>View layout / template inheritance</li>
                     </ul>
@@ -737,4 +733,4 @@ composer test</code></pre>
 })();
 </script>
 
-<?php include_once 'sections/footer.view.php' ?>
+<?php partial('sections/footer') ?>

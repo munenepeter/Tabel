@@ -1,23 +1,21 @@
 <?php
 
 /**
- * 
- * Borrowed from Laravel
- * 
- * 
+ * Front controller: every web request starts here.
+ * Borrowed from Laravel: load the autoloader and the app, then handle the request.
  */
 
-if(!defined('APP_ROOT')){
-    define('APP_ROOT', __DIR__.'/../');
+if (PHP_VERSION_ID < 80200) {
+    http_response_code(500);
+    exit('This application needs PHP 8.2 or newer.');
 }
 
-// Determine if the application is in maintenance mode...
-if (file_exists($maintenance = __DIR__ . '/../storage/maintenance.php')) {
-    require $maintenance;
+if (!defined('APP_ROOT')) {
+    // the project root, one level above public/ (no trailing slash)
+    define('APP_ROOT', dirname(__DIR__));
 }
 
-// Register the Composer autoloader...
-require __DIR__ . '/../vendor/autoload.php';
+require APP_ROOT . '/vendor/autoload.php';
 
-// Bootstrap Application and handle the request...
-(require_once __DIR__ . '/../bootstrap/app.php');
+// Bootstrap the application and handle the request...
+(require_once APP_ROOT . '/bootstrap/app.php');

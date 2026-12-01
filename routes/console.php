@@ -1,14 +1,17 @@
 <?php
 
 use App\Console\Commands\SampleCommand;
-use App\Console\Commands\RouteCacheCommand;
-use App\Console\Commands\RouteClearCommand;
 
+/*
+|--------------------------------------------------------------------------
+| Console commands
+|--------------------------------------------------------------------------
+| The framework already provides: list, serve, migrate, key:generate,
+| route:list, route:cache, route:clear, cache:clear and config:clear.
+| Register your own here as 'name' => Class::class. Using the same name as a
+| built-in replaces it.
+*/
 return [
-    //route commands, clear and cache
-    'route:cache' => RouteCacheCommand::class,
-    'route:clear' => RouteClearCommand::class,
-
     // Sample command for demonstration
     'sample:command' => SampleCommand::class,
 ];

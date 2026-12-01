@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
-/* Configure content sources here */
-@source "./views/*.php";
-@source "./public/js/*.js";
+/* Where Tailwind looks for class names (paths are relative to this file) */
+@source "../../views";
+@source "../js";
 
 @theme {
-  /* Custom colors here */
-
-  
-
+  --color-primary: #005b96;
+  --color-primary-dark: #011f4b;
+  --color-primary-medium: #03396c;
+  --color-primary-light: #6497b1;
+  --color-primary-lighter: #b3cde0;
 }

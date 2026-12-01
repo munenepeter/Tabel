@@ -1,0 +1,16 @@
+# Safety net for the classic mistake of pointing the web server at the PROJECT ROOT instead of public/.
+# The correct setup is document root = public/. If you cannot change it (some shared hosts), this file
+# hides everything that is not public and forwards the rest to public/.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Never serve project internals or dotfiles (.env, .git ...)
+    RewriteRule ^(\.|vendor/|app/|bootstrap/|database/|routes/|storage/|views/|tests/|tabel$|composer\.|package|README|LICENSE) - [F,L,NC]
+
+    # Everything else lives in public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

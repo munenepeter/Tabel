@@ -1,11 +1,10 @@
 -- Default Tabel application schema
 -- Compatible with MySQL / MariaDB
 
-CREATE DATABASE IF NOT EXISTS tabel
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
-
-USE tabel;
+-- Create the database yourself first (DB_DATABASE in .env), e.g.:
+--   CREATE DATABASE tabel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- `php tabel migrate` runs this file on the configured connection (MySQL, or SQLite after an
+-- automatic translation). Keep every statement idempotent (IF NOT EXISTS).
 
 -- -----------------------------------------------------------------------------
 -- users
